@@ -58,7 +58,7 @@ a{color:inherit}
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#home"><img src="img/logo-mark.svg" alt="All Izz Well logo"><span>All Izz Well</span></a>
   <div class="tabs">
-    <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#gallery">Gallery</a><a href="#branches">Branches</a><a href="#faq">FAQ</a>
+    <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#branches">Branches</a><a href="#faq">FAQ</a>
   </div>
   <a class="btn wa" href="https://wa.me/919819293141?text=Hi%20All%20Izz%20Well!%20I%27d%20like%20to%20book%20a%20trial%20class." target="_blank" rel="noopener">WhatsApp us</a>
 </nav>
@@ -310,6 +310,35 @@ a{color:inherit}
 </section>
 
 <style>
+.rhead{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:clamp(30px,4vw,52px)}
+.badge{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--ink);padding:14px 20px;box-shadow:5px 5px 0 var(--yl);text-decoration:none}
+.badge .big{font:800 40px/1 Outfit}
+.badge .st{color:#f2a900;font-size:18px;letter-spacing:2px}
+.badge small{display:block;font-size:14px;color:var(--soft)}
+.wall{columns:4 240px;column-gap:24px}
+.rvw{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:14px 0 18px;padding:26px 22px 20px;color:#1b1f3b;box-shadow:3px 8px 18px rgba(0,0,0,.14);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.rvw.in{transform:rotate(var(--r))}
+.rvw:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+.rvw .st{color:#d98e00;letter-spacing:3px;font-size:17px}
+.rvw blockquote{margin:10px 0 16px;font:700 25px/1.2 Caveat,cursive}
+.rvw figcaption{display:flex;align-items:center;gap:10px;font-size:15px}
+.rvw small{display:block;font-size:13px;color:#4f5470}
+.ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1b1f3b;color:#fff;font:800 16px Outfit}
+.rnote{text-align:center;font-size:14px;color:var(--soft);margin:8px 0 0}
+.rnote a{font-weight:700}
+@media(max-width:600px){.wall{columns:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 22px}.rvw{flex:0 0 82%;scroll-snap-align:center;margin:0}}
+</style>
+<section class="band" id="reviews">
+  <div class="ttl"><small>don't just take our word for it</small><h2 class="stamp">Happy students</h2></div>
+  <div class="rhead">
+    <a class="badge rv" href="https://www.google.com/maps/search/?api=1&amp;query=All+Izz+Well+Music+School+Abacus+class+Mumbai+Kelewadi" target="_blank" rel="noopener"><span class="big">4.8</span><span><span class="st" aria-label="4.8 out of 5 stars">★★★★★</span><small>204 Google reviews · Girgaon</small></span></a>
+    <a class="badge rv" href="https://www.google.com/maps/search/?api=1&amp;query=All+Izz+Well+Music+School+Dadar" target="_blank" rel="noopener"><span class="big">4.9</span><span><span class="st" aria-label="4.9 out of 5 stars">★★★★★</span><small>122 Google reviews · Dadar</small></span></a>
+  </div>
+  <div class="wall"><figure class="rvw rv" style="--r:-2deg;background:#fdf0b5"><span class="tape b"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The instructors here are extremely polite and give individual attention to every student.”</blockquote><figcaption><span class="ini" aria-hidden="true">A</span><span><b>Asmi Shobhawat</b><small>Guitar</small></span></figcaption></figure><figure class="rvw rv" style="--r:1.5deg;background:#d6e1ff"><span class="tape "></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Highly recommend this place to anyone looking to pick up a guitar.”</blockquote><figcaption><span class="ini" aria-hidden="true">G</span><span><b>Google reviewer</b><small>Guitar · Girgaon</small></span></figcaption></figure><figure class="rvw rv" style="--r:-1deg;background:#ffd6e5"><span class="tape g"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“All izz well art academy has professional teachers and teach the students real well.”</blockquote><figcaption><span class="ini" aria-hidden="true">K</span><span><b>Krisha Bhamat</b><small>Guitar</small></span></figcaption></figure><figure class="rvw rv" style="--r:2deg;background:#bfe7d3"><span class="tape p"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I have learnt 21 songs from the last 2 years…”</blockquote><figcaption><span class="ini" aria-hidden="true">N</span><span><b>Nikhil Bhatija</b><small>Music · 2 years</small></span></figcaption></figure><figure class="rvw rv" style="--r:-1.5deg;background:#fdf0b5"><span class="tape b"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“In keyboard he learnt beat/background music, tempo, chords etc.”</blockquote><figcaption><span class="ini" aria-hidden="true">G</span><span><b>Google reviewer</b><small>Keyboard · parent</small></span></figcaption></figure><figure class="rvw rv" style="--r:1deg;background:#ffd6e5"><span class="tape "></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“i have joined keyboard class since last 6 months and i am really happy”</blockquote><figcaption><span class="ini" aria-hidden="true">S</span><span><b>Sakshi Nilesh Bhogal</b><small>Keyboard</small></span></figcaption></figure><figure class="rvw rv" style="--r:-2deg;background:#bfe7d3"><span class="tape p"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Really great experience chess trial session Abacus class”</blockquote><figcaption><span class="ini" aria-hidden="true">G</span><span><b>Google reviewer</b><small>Chess & abacus · Dadar</small></span></figcaption></figure><figure class="rvw rv" style="--r:1.5deg;background:#d6e1ff"><span class="tape g"></span><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I would really recommend All is well Art Acedmy to everybody…”</blockquote><figcaption><span class="ini" aria-hidden="true">D</span><span><b>Dhruvi Darji</b><small>Music</small></span></figcaption></figure></div>
+  <p class="rnote">Short excerpts from public reviews by our students and parents, in their own words. <a href="https://www.google.com/maps/search/?api=1&amp;query=All+Izz+Well+Music+School+Dadar" target="_blank" rel="noopener">Read all reviews on Google →</a></p>
+</section>
+
+<style>
 .br{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,36px);box-shadow:6px 6px 0 var(--nv)}
 .card:nth-child(2){box-shadow:6px 6px 0 var(--or)}
@@ -482,7 +511,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 /* active tab */
 const tabs=[...document.querySelectorAll('.tabs a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['home','about','classes','gallery','branches','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
+['home','about','classes','gallery','reviews','branches','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 
 /* smiley eyes follow the pointer */
 const sm=document.getElementById('smile'),eyes=[['e1',54],['e2',96]].map(([id,cx])=>[document.getElementById(id),cx]);
