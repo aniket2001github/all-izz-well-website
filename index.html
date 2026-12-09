@@ -646,13 +646,18 @@ form.addEventListener('submit',async e=>{
   const text=`Hi All Izz Well! I'd like to book a free trial class.\n\nName: ${v.name.trim()}\nPhone: ${v.phone.trim()}\nClass: ${v.cls}\nStudent's age: ${v.age||'-'}\nBranch: ${v.branch}\nBest time: ${v.time}${v.msg.trim()?'\nNote: '+v.msg.trim():''}`;
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   btn.disabled=true;btn.textContent='Sending…';
-  let sent=false;
+  let sent=false,why='';
+  const live=/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname);
   try{
-    const r=await fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    if(!live)throw new Error('preview');
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch(MAIL,{signal:ctl.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:`New trial class enquiry: ${v.cls} (${v.branch})`,_template:'table',_captcha:'false',
         Name:v.name.trim(),Phone:v.phone.trim(),Class:v.cls,'Student age':v.age||'-',Branch:v.branch,'Best time':v.time,Message:v.msg.trim()||'-',Page:location.href})});
+    clearTimeout(tm);
     const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false';
-  }catch(err){sent=false}
+    if(!sent&&/activat/i.test(j.message||''))why='activate';
+  }catch(err){sent=false;why=err.message==='preview'?'preview':''}
   btn.disabled=false;btn.textContent='Send enquiry';
   done.innerHTML='';
   const p=document.createElement('div'),a=document.createElement('a');
@@ -662,7 +667,9 @@ form.addEventListener('submit',async e=>{
     a.textContent='Want a faster reply? Message us on WhatsApp →';
     form.reset();try{localStorage.removeItem(KEY)}catch(e){}
   }else{
-    p.textContent='Sorry, the form could not send just now. Please send your details on WhatsApp instead, or call 098192 93141.';
+    p.textContent=why==='preview'?'This preview can\'t send emails (it works on the live website). Send your details on WhatsApp instead:'
+      :why==='activate'?'The email form is waiting to be activated: check allizzwellartacademy@gmail.com for the FormSubmit activation email. Meanwhile, send your details on WhatsApp:'
+      :'Sorry, the form could not send just now. Please send your details on WhatsApp instead, or call 098192 93141.';
     a.textContent='Send on WhatsApp →';
   }
   done.append(p,a);done.classList.add('on');done.scrollIntoView({block:'nearest',behavior:'smooth'});
