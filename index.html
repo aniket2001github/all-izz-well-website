@@ -469,7 +469,7 @@ a{color:inherit}
     <form class="form rv" id="lead" novalidate>
       <span class="tape p"></span>
       <h3>Book a free trial class</h3>
-      <p class="sub">Fill this in and we'll open WhatsApp with your details ready to send.</p>
+      <p class="sub">Fill this in and we'll call or WhatsApp you to fix a trial time.</p>
       <div class="g2">
         <div class="fl"><label for="f-name">Parent / student name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="er-name"></span></div>
         <div class="fl"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required><span class="err" id="er-phone"></span></div>
@@ -483,9 +483,10 @@ a{color:inherit}
         <div class="fl"><label for="f-time">Best time</label><select id="f-time" name="time"><option>Weekday evening</option><option>Weekday afternoon</option><option>Weekend</option></select></div>
       </div>
       <div class="fl"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" name="msg"></textarea></div>
-      <button class="btn" type="submit">Send on WhatsApp</button>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn" type="submit">Send enquiry</button>
       <div class="done" id="done" role="status"></div>
-      <p class="small">We reply on WhatsApp, usually the same day.</p>
+      <p class="small">Prefer chatting? WhatsApp us at 098192 93141.</p>
     </form>
   </div>
 </section>
@@ -631,21 +632,40 @@ const form=document.getElementById('lead');const KEY='aiw-lead-draft';
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in d){if(form.elements[k])form.elements[k].value=d[k]}}catch(e){}
 form.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(new FormData(form))))}catch(e){}});
 
-/* lead form -> WhatsApp */
-form.addEventListener('submit',e=>{
+/* lead form -> email (FormSubmit) + WhatsApp option */
+const MAIL='https://formsubmit.co/ajax/allizzwellartacademy@gmail.com';
+const btn=form.querySelector('button[type=submit]'),done=document.getElementById('done');
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=Object.fromEntries(new FormData(form));let ok=true;
+  if(v._honey)return;
   const set=(id,m)=>{document.getElementById('er-'+id).textContent=m;if(m)ok=false};
   set('name',v.name.trim()?'':'Please add a name.');
   const ph=v.phone.replace(/\D/g,'');set('phone',ph.length>=10?'':'Please add a 10-digit phone number.');
   if(!ok){form.querySelector('.err:not(:empty)').previousElementSibling.focus();return}
   const text=`Hi All Izz Well! I'd like to book a free trial class.\n\nName: ${v.name.trim()}\nPhone: ${v.phone.trim()}\nClass: ${v.cls}\nStudent's age: ${v.age||'-'}\nBranch: ${v.branch}\nBest time: ${v.time}${v.msg.trim()?'\nNote: '+v.msg.trim():''}`;
-  const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-  const done=document.getElementById('done');
-  done.innerHTML='';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp to send your message →';a.style.fontWeight='700';
-  const p=document.createElement('div');p.textContent='Your message is ready. If WhatsApp did not open, tap the link below or message 098192 93141.';
-  done.append(p,a);done.classList.add('on');
-  window.open(url,'_blank','noopener');
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  btn.disabled=true;btn.textContent='Sending…';
+  let sent=false;
+  try{
+    const r=await fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:`New trial class enquiry: ${v.cls} (${v.branch})`,_template:'table',_captcha:'false',
+        Name:v.name.trim(),Phone:v.phone.trim(),Class:v.cls,'Student age':v.age||'-',Branch:v.branch,'Best time':v.time,Message:v.msg.trim()||'-',Page:location.href})});
+    const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false';
+  }catch(err){sent=false}
+  btn.disabled=false;btn.textContent='Send enquiry';
+  done.innerHTML='';
+  const p=document.createElement('div'),a=document.createElement('a');
+  a.href=wa;a.target='_blank';a.rel='noopener';a.style.fontWeight='700';
+  if(sent){
+    p.textContent=`Thank you, ${v.name.trim()}! Your enquiry has reached us. We'll call or WhatsApp you on ${v.phone.trim()} soon.`;
+    a.textContent='Want a faster reply? Message us on WhatsApp →';
+    form.reset();try{localStorage.removeItem(KEY)}catch(e){}
+  }else{
+    p.textContent='Sorry, the form could not send just now. Please send your details on WhatsApp instead, or call 098192 93141.';
+    a.textContent='Send on WhatsApp →';
+  }
+  done.append(p,a);done.classList.add('on');done.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 }
 </script>
