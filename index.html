@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Izz Well Music School</title>
-<meta name="claude:search" content="A playful, responsive website for a music, art, chess and abacus school with two branches in Dadar West and Girgaon, Mumbai. Styled like a scrapbook notebook with lined paper, washi tape, polaroid photos and sticker labels. Visitors browse classes, see a photo gallery, find branch addresses, read FAQs and send a trial-class enquiry straight to WhatsApp.">
-<meta name="description" content="Guitar, keyboard, drums, abacus, chess and drawing classes for kids and adults in Dadar West and Girgaon, Mumbai. Small batches. Book a free trial.">
+<meta name="description" content="All Izz Well is a friendly activity school in Mumbai for kids and adults: music, abacus, chess and drawing classes in small batches. Book a trial class.">
 <link rel="icon" href="img/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,22 +36,13 @@ a{color:inherit}
 .pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .pol figcaption{font:700 20px Caveat,cursive;color:#1b1f3b;text-align:center;padding:6px 4px 10px}
 .pol:hover{transform:rotate(0) scale(1.04)!important;box-shadow:0 22px 44px rgba(0,0,0,.25);z-index:5}
-.rv{opacity:0;transform:translateY(40px) rotate(var(--r,0deg));transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.2,.4,1)}
-.rv.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}
+.rv{transform:translateY(40px) rotate(var(--r,0deg));transition:transform .8s cubic-bezier(.2,1.2,.4,1)}
+.rv.in{transform:translateY(0) rotate(var(--r,0deg))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:rotate(var(--r,0deg))}}
 </style>
 </head>
 <body>
 <style>
-/* intro loader: pure CSS so it always leaves even if scripts fail */
-.ld{position:fixed;inset:0;z-index:999;background:#1b1f3b;display:grid;place-items:center;animation:ldout .7s cubic-bezier(.7,0,.3,1) 1.15s forwards;pointer-events:none}
-.ld svg{width:120px;height:120px}
-.ld path{stroke-dasharray:120;stroke-dashoffset:120;animation:ldraw .55s ease forwards}
-.ld path:nth-child(2){animation-delay:.2s}.ld path:nth-child(3){animation-delay:.4s}
-.ld ellipse{transform-origin:47px 86px;transform:scale(0);animation:lpop .4s cubic-bezier(.3,1.8,.5,1) .6s forwards}
-.ld p{margin:10px 0 0;color:#fff;font:400 22px Bungee,Outfit,sans-serif;text-align:center;opacity:0;animation:lfade .4s .7s forwards}
-@keyframes ldraw{to{stroke-dashoffset:0}}@keyframes lpop{to{transform:scale(1)}}@keyframes lfade{to{opacity:1}}
-@keyframes ldout{to{transform:translateY(-100%);visibility:hidden}}
 .prog{position:fixed;top:0;left:0;height:4px;width:100%;z-index:80;background:linear-gradient(90deg,var(--or),var(--yl),var(--gr),var(--bl));transform-origin:0 50%;transform:scaleX(0)}
 /* equalizer */
 .eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;margin-left:6px}
@@ -65,8 +55,9 @@ a{color:inherit}
 .dd.ring{width:34px;height:34px;border:3px solid var(--or);border-radius:50%}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(10deg)}}
 /* stamped titles */
-.stamp .ch{display:inline-block;opacity:0;transform:scale(2.6) rotate(var(--rr));transition:opacity .25s,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--n)*45ms)}
-.stamp.go .ch{opacity:1;transform:none}
+.stamp .ch{display:inline-block}
+.stamp.go .ch{animation:stampin .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--n)*45ms)}
+@keyframes stampin{from{transform:scale(2.2) rotate(var(--rr))}}
 /* abacus beads */
 .bead{animation:bead 2.6s ease-in-out infinite alternate;animation-delay:var(--bd)}
 @keyframes bead{to{transform:translateY(var(--dy))}}
@@ -81,9 +72,8 @@ a{color:inherit}
 .pol.rv{transform:translateY(-50px) scale(.85) rotate(var(--r,0deg))}.pol.rv.in{transform:rotate(var(--r,0deg))}
 .btn{will-change:transform}
 .tilt{transform-style:preserve-3d}
-@media (prefers-reduced-motion:reduce){.ld,.prog,.doodles{display:none}.stamp .ch{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.prog,.doodles{display:none}.stamp .ch{transform:none}}
 </style>
-<div class="ld" aria-hidden="true"><div><svg viewBox="0 0 120 120"><path d="M28 58 L49 81" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M54 80 L84 26" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M84 26 C 97 32, 104 42, 96 56" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="47" cy="86" rx="14" ry="10" transform="rotate(-28 47 86)" fill="#e8590c"/></svg><p>All Izz Well</p></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="sheet">
 
@@ -111,17 +101,17 @@ a{color:inherit}
 .namebox{position:relative;display:inline-block;margin:14px auto 0;padding:clamp(14px,2.4vw,26px) clamp(16px,3vw,40px);border:3px solid var(--or);border-radius:6px}
 .namebox h2{font-size:clamp(34px,9vw,112px);color:var(--ink);display:flex;column-gap:.3em;flex-wrap:wrap;justify-content:center}
 .namebox h2 .w{display:inline-flex}
-.namebox h2 .l{display:inline-block;animation:drop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(1.3s + var(--i)*60ms)}
-@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-12deg)}}
-.stk{position:absolute;font:700 13px Outfit;padding:7px 12px;color:#1b1f3b;white-space:nowrap;box-shadow:2px 3px 0 rgba(0,0,0,.12);animation:pop .6s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(1.2s + var(--d))}
+.namebox h2 .l{display:inline-block;animation:drop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.1s + var(--i)*50ms)}
+@keyframes drop{from{transform:translateY(-60px) rotate(-12deg)}}
+.stk{position:absolute;font:700 13px Outfit;padding:7px 12px;color:#1b1f3b;white-space:nowrap;box-shadow:2px 3px 0 rgba(0,0,0,.12);animation:pop .6s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--d) - .2s)}
 .stk.h{font:700 20px Caveat,cursive;padding:4px 12px}
-@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-20deg)}}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
 .stk:hover{animation:wig .5s}
 @keyframes wig{25%{rotate:-6deg}75%{rotate:6deg}}
 .s1{top:-26px;left:-40px;background:var(--mint);rotate:-6deg}.s2{top:-24px;right:-46px;background:var(--yl);rotate:5deg}
 .s3{bottom:-30px;left:-60px;background:var(--yl);rotate:-3deg}.s4{bottom:-28px;right:-56px;background:#c7d6ff;rotate:4deg}
 .arw{position:absolute;width:46px;height:40px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
-.arw path{stroke-dasharray:80;animation:draw 1s 2.2s ease both}
+.arw path{stroke-dasharray:80;animation:draw 1s 1s ease both}
 @keyframes draw{from{stroke-dashoffset:80}}
 .a1{bottom:-34px;left:100px}.a2{bottom:-34px;right:110px;transform:scaleX(-1)}
 .open{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font:600 14px Outfit;color:var(--soft)}
@@ -156,7 +146,7 @@ a{color:inherit}
     <svg class="arw a2" viewBox="0 0 46 40" aria-hidden="true"><path d="M40 4 C 30 10, 14 18, 8 34 M8 34 l-2-10 M8 34 l9-5"/></svg>
   </div>
   <div><span class="open"><i></i>Admissions open for new batches<span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></span></div>
-  <h1>Music, art, chess &amp; abacus classes in <em>Dadar</em> and <em>Girgaon</em></h1>
+  <h1>Music, art, chess &amp; abacus classes for <em>kids</em> in Mumbai</h1>
   <p class="lead">Guitar on Monday, abacus on Wednesday, a chess win on Saturday. Kids and adults learn in small batches with teachers who know every student by name.</p>
   <div class="ctas">
     <a class="btn" href="#contact">Book a free trial</a>
@@ -195,19 +185,19 @@ a{color:inherit}
 <section class="band" id="about">
   <span class="hand" style="font-size:22px;color:var(--soft)">about us!</span>
   <div class="about">
-    <figure class="pol rv" style="--r:-5deg"><span class="tape b"></span><img src="img/guitar-wall.webp" alt="Acoustic guitars hanging on the wall at All Izz Well" loading="lazy"><figcaption>our guitar wall</figcaption></figure>
+    <figure class="pol rv" style="--r:-5deg"><span class="tape b"></span><img src="img/guitar-wall.webp" alt="Acoustic guitars hanging on the wall at All Izz Well"><figcaption>our guitar wall</figcaption></figure>
     <div class="mid rv">
       <span class="tag">what's up</span>
-      <p class="copy">All Izz Well is a friendly music school where nervous beginners leave every class a little braver. We teach guitar, keyboard, drums, singing, art, chess and abacus, in small batches, at our two branches in Dadar West and Girgaon. ✶</p>
+      <p class="copy">All Izz Well is a friendly music school where nervous beginners leave every class a little braver. We teach guitar, keyboard, drums, singing, art, chess and abacus, in small batches, at our two branches in Mumbai. ✶</p>
       <div class="chips">
         <span class="chip" style="background:var(--bl)">Guitar</span><span class="chip" style="background:var(--or)">Keyboard &amp; piano</span><span class="chip" style="background:var(--gr)">Drums</span><span class="chip" style="background:var(--pk)">Abacus</span><span class="chip" style="background:var(--nv)">Chess</span><span class="chip" style="background:#8a4fd8">Drawing</span>
       </div>
     </div>
-    <figure class="pol rv" style="--r:5deg"><span class="tape p"></span><img src="img/keyboard-boy.webp" alt="Smiling boy at a keyboard lesson" loading="lazy"><figcaption>first song, nailed it</figcaption></figure>
+    <figure class="pol rv" style="--r:5deg"><span class="tape p"></span><img src="img/keyboard-boy.webp" alt="Smiling boy at a keyboard lesson"><figcaption>first song, nailed it</figcaption></figure>
   </div>
   <div class="trust">
-    <div class="tr rv" style="--r:-1.5deg"><b>4.8 ★</b><span>204 Google reviews, Girgaon</span></div>
-    <div class="tr rv" style="--r:1deg"><b>4.9 ★</b><span>122 Google reviews, Dadar</span></div>
+    <div class="tr rv" style="--r:-1.5deg"><b>4.8 ★</b><span>204 Google reviews</span></div>
+    <div class="tr rv" style="--r:1deg"><b>4.9 ★</b><span>122 Google reviews, second branch</span></div>
     <div class="tr rv" style="--r:-1deg"><b>Since 2014</b><span>teaching kids in Mumbai</span></div>
     <div class="tr rv" style="--r:1.5deg"><b>Ages 5+</b><span>kids, teens and adults</span></div>
   </div>
@@ -243,7 +233,7 @@ a{color:inherit}
       <div class="bd">
         <div>
           <div class="meta">Beginner to Trinity exam level</div>
-          <h3>Music classes in Dadar &amp; Girgaon</h3>
+          <h3>Music classes</h3>
           <p><b>Guitar classes:</b> chords, strumming and fingerstyle, then electric and lead. Most kids start with their favourite Bollywood songs.</p>
           <p><b>Keyboard &amp; piano:</b> chords, tempo and background music from month one. Junior Piano Starters for little ones and Trinity College London exam preparation for older students.</p>
           <p><b>Drums, singing &amp; violin:</b> rhythm and beat training on a full drum set, Indian and Western vocals, and beginner violin.</p>
@@ -251,8 +241,8 @@ a{color:inherit}
           <a class="go" href="#contact" data-class="Music">Book a music trial →</a>
         </div>
         <div class="pics">
-          <figure class="pol" style="margin:0"><span class="tape"></span><img src="img/guitar-girls.webp" alt="Girls learning guitar in a group class" loading="lazy"><figcaption>guitar gang</figcaption></figure>
-          <figure class="pol" style="margin:0"><span class="tape g"></span><img src="img/keyboard-practice.webp" alt="Student practising chords on a keyboard" loading="lazy"><figcaption>practice time</figcaption></figure>
+          <figure class="pol" style="margin:0"><span class="tape"></span><img src="img/guitar-girls.webp" alt="Girls learning guitar in a group class"><figcaption>guitar gang</figcaption></figure>
+          <figure class="pol" style="margin:0"><span class="tape g"></span><img src="img/keyboard-practice.webp" alt="Student practising chords on a keyboard"><figcaption>practice time</figcaption></figure>
         </div>
       </div>
     </article>
@@ -262,7 +252,7 @@ a{color:inherit}
       <div class="bd">
         <div>
           <div class="meta">Ages 5 to 14 · level by level</div>
-          <h3>Abacus classes in Dadar for kids</h3>
+          <h3>Abacus classes for kids</h3>
           <p>Abacus training helps children do sums in their heads faster, with fewer mistakes. It also builds the concentration and memory that carry straight into schoolwork.</p>
           <p><b>Vedic maths</b> adds quick calculation tricks older kids love, and <b>phonics</b> helps young children read and pronounce words with confidence.</p>
           <ul><li>Abacus levels</li><li>Mental maths</li><li>Vedic maths</li><li>Phonics</li><li>After-school batches</li></ul>
@@ -283,14 +273,14 @@ a{color:inherit}
       <div class="bd">
         <div>
           <div class="meta">Ages 5+ · beginner to tournament</div>
-          <h3>Chess classes for kids in Dadar</h3>
+          <h3>Chess classes for kids</h3>
           <p>Chess teaches kids to think before they move, on the board and off it. Classes start with how the pieces move and build up to openings, tactics and endgames.</p>
           <ul><li>Chess for kids (5–10)</li><li>Strategy training</li><li>Tournament preparation</li><li>Parent–child sessions</li><li>Online coaching</li></ul>
           <a class="go" href="#contact" data-class="Chess">Book a chess trial →</a>
         </div>
         <div class="pics">
-          <figure class="pol" style="margin:0"><span class="tape b"></span><img src="img/chess-boy.webp" alt="Young boy with a chess board at a chess class" loading="lazy"><figcaption>checkmate soon</figcaption></figure>
-          <figure class="pol" style="margin:0"><span class="tape"></span><img src="img/chess-kid.webp" alt="Child setting up chess pieces during a lesson" loading="lazy"><figcaption>opening moves</figcaption></figure>
+          <figure class="pol" style="margin:0"><span class="tape b"></span><img src="img/chess-boy.webp" alt="Young boy with a chess board at a chess class"><figcaption>checkmate soon</figcaption></figure>
+          <figure class="pol" style="margin:0"><span class="tape"></span><img src="img/chess-kid.webp" alt="Child setting up chess pieces during a lesson"><figcaption>opening moves</figcaption></figure>
         </div>
       </div>
     </article>
@@ -483,10 +473,10 @@ a{color:inherit}
         <div class="fl"><label for="f-time">Best time</label><select id="f-time" name="time"><option>Weekday evening</option><option>Weekday afternoon</option><option>Weekend</option></select></div>
       </div>
       <div class="fl"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" name="msg"></textarea></div>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <button class="btn" type="submit">Send enquiry</button>
       <div class="done" id="done" role="status"></div>
-      <p class="small">Prefer chatting? WhatsApp us at 098192 93141.</p>
+      <p class="small">We only use your details to contact you about classes. <a href="privacy.html">Privacy policy</a> · Prefer chatting? WhatsApp us at 098192 93141.</p>
     </form>
   </div>
 </section>
@@ -495,13 +485,13 @@ a{color:inherit}
 .foot{background:var(--nv);color:#dfe2f0;padding:40px max(5vw,18px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center;font-size:15px}
 .foot b{color:#fff}
 .foot img{width:44px;height:44px;vertical-align:middle;margin-right:10px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .6s 2.6s both}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .6s 1.2s both}
 .fab svg{width:32px;height:32px}
 </style>
 <footer class="foot">
   <div><img src="img/logo-mark.svg" alt=""><b>All Izz Well Music School</b></div>
   <div>Dadar West · Girgaon, Mumbai · 098192 93141</div>
-  <div>© 2026 All Izz Well</div>
+  <div>© 2026 All Izz Well · <a href="privacy.html" style="color:#fff">Privacy policy</a></div>
 </footer>
 </div>
 <a class="fab" href="https://wa.me/919819293141" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
@@ -524,7 +514,7 @@ rods.innerHTML=r;
 /* gallery */
 const pics=[['music-room','keyboard row, full house',-6,2,4],['guitar-class','strumming together',4,24,0],['annual-show','dance number!',-3,50,6],['keyboard-girls','duet practice',6,74,2],['stage-band','the band on stage',-4,8,44],['guitar-batch','big guitar batch',3,32,40],['keyboard-smile','that smile ✶',-5,56,44],['guitar-room','evening batch',5,78,42]];
 const board=document.getElementById('board');
-board.innerHTML=pics.map(([f,c,rot,x,y])=>`<figure class="pol" style="left:min(${x}%,calc(100% - 215px));top:${y}%;rotate:${rot}deg;margin:0"><span class="tape ${['','b','p','g'][Math.abs(rot)%4]}"></span><img src="img/${f}.webp" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+board.innerHTML=pics.map(([f,c,rot,x,y])=>`<figure class="pol" style="left:min(${x}%,calc(100% - 215px));top:${y}%;rotate:${rot}deg;margin:0"><span class="tape ${['','b','p','g'][Math.abs(rot)%4]}"></span><img src="img/${f}.webp" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
 let z=10;
 board.querySelectorAll('.pol').forEach(p=>{
   p.addEventListener('pointerdown',e=>{
